@@ -8,7 +8,7 @@ import { analyze, openPdf, isPasswordError, renderToCanvas, pdfjs, closePdf } fr
 import { scanDoc, codeSVG, formatName, readImage } from "./codes.js";
 import { WALLET_PROXY } from "./config.js";
 
-export const VERSION = "1.7.0";
+export const VERSION = "1.8.0";
 const HEAVY = 5 * 1024 * 1024;                     // oltre questa soglia si suggerisce Schiaccia PDF
 const SQUASH_URL = "https://marketto.github.io/pdf-tiny-tools/";
 const COLORS = ["#e5637a", "#f29e4c", "#e8c547", "#7cc46b", "#3fb5a9", "#4f9ae0", "#8f7ae5", "#d06fc0", "#a07b62", "#7d8796"];
@@ -350,6 +350,8 @@ function renderChips() {
   for (const { c, depth } of treeOrder()) if (depth <= 1 || S.filter === c.id) mk(c.id, c.name, countIn(c.id), c.color, catPath(c));
   const nNone = S.docs.filter(d => !d.cats.length).length;
   if (S.cats.length && nNone) mk("none", t("lib.uncat"), nNone);
+  // la cartella scelta resta visibile nella striscia
+  requestAnimationFrame(() => { const on = box.querySelector('[aria-pressed="true"]'); if (on && on.offsetLeft + on.offsetWidth > box.scrollLeft + box.clientWidth || on?.offsetLeft < box.scrollLeft) box.scrollTo({ left: on.offsetLeft - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
 }
 
 function docCard(d, i, showTime) {

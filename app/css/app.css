@@ -820,3 +820,13 @@ label.check.big input{width:24px;height:24px;accent-color:var(--primary)}
 .tl-group h2::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
 .doc-time{font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
 .sec-title{font-size:1rem;color:var(--muted);margin:6px 0 10px}
+
+/* Categorie e tipi: strisce che scorrono col dito (una riga ciascuna), sfumate sul bordo */
+.cats{align-items:center}
+.cats .chips,.kinds{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;
+  padding:4px 2px 8px;margin-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+[dir=rtl] .cats .chips,[dir=rtl] .kinds{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 36px),transparent)}
+.cats .chips::-webkit-scrollbar,.kinds::-webkit-scrollbar{display:none}
+.cats .chips>*,.kinds>*{flex:none;scroll-snap-align:start}
+.cats .chips .chip,.kinds .chip{max-width:240px}
+.chip-add.round{width:46px;height:46px;min-height:46px;padding:0;justify-content:center;flex:none;border-radius:50%}
